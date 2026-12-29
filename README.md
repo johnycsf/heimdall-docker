@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Issues](https://img.shields.io/badge/issues-welcome-lightgrey.svg)](../../issues/new/choose)
 
-One-command Heimdall for homelab beginners — official images, backup-before-update.
+One-command Heimdall for homelab beginners — LinuxServer image, backup-before-update.
 
 ![`./manage.sh` control center](docs/manage-demo.gif)
 
@@ -32,7 +32,7 @@ Kubernetes version: [heimdall-k8s](https://github.com/johnycsf/heimdall-k8s)
 - Auto-detects your OS and installs missing host tools
 - Safe **`./manage.sh update`** with automatic pre-update backup
 - Incremental hardlink **`./manage.sh backup`** + restore
-- **Official upstream images only**
+- **LinuxServer image only** — `lscr.io/linuxserver/heimdall`, pulled, not built locally
 
 ## What you need
 
