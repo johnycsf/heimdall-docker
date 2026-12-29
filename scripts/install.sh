@@ -13,8 +13,8 @@ refuse_legacy_data() {
     ui_warn "Override set: I_UNDERSTAND_THIS_IS_A_FRESH_INSTALL=yes - continuing."
     return 0
   fi
-  if [[ -d data/config/www ]] || [[ -f data/config/www/index.php ]]; then
-    ui_err "Existing data looks like a LinuxServer Heimdall install."
+  if [[ -f data/config/.initialized ]] || [[ -d data/config/bootstrap-cache ]]; then
+    ui_err "Existing data looks like the old locally-built (official php:apache) Heimdall install."
     cat <<'EOF' >&2
 
 git pull alone is safe. Re-running this script with the new image is NOT
@@ -32,7 +32,7 @@ EOF
 
 ui_step "Checking host dependencies"
 configure_container_engine
-ui_banner "Heimdall" "$(compose_stack_subtitle "official php:apache + upstream Heimdall")"
+ui_banner "Heimdall" "$(compose_stack_subtitle "LinuxServer image (lscr.io/linuxserver/heimdall)")"
 ensure_host_deps docker sqlite3
 
 ui_step "Checking for incompatible legacy data"
@@ -58,8 +58,8 @@ if [[ -n "${IP}" ]]; then
 fi
 mkdir -p data/config
 
-ui_step "Building and starting containers"
-ui_run --stream "Building Heimdall image" compose build
+ui_step "Pulling image and starting containers"
+ui_run --stream "Pulling Heimdall image" compose pull
 ui_run --stream "Starting stack" compose up -d
 
 ensure_host_owned_dir data data/config

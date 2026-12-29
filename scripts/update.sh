@@ -20,11 +20,11 @@ refuse_legacy_data() {
   if [[ "${I_UNDERSTAND_THIS_IS_A_FRESH_INSTALL:-}" == "yes" ]]; then
     return 0
   fi
-  if [[ -d data/config/www ]] || [[ -f data/config/www/index.php ]]; then
+  if [[ -f data/config/.initialized ]] || [[ -d data/config/bootstrap-cache ]]; then
     cat <<'EOF' >&2
-Refusing to update: data looks like a LinuxServer Heimdall install.
+Refusing to update: data looks like the old locally-built (official php:apache) Heimdall install.
 
-./manage.sh update is only for stacks already using this repo's official-php image.
+./manage.sh update is only for stacks already using this repo's LinuxServer image.
 See BREAKING-CHANGES.md
 EOF
     exit 1
@@ -161,8 +161,8 @@ fi
 
 create_backup
 
-echo "==> Pulling base image layers / rebuilding Heimdall..."
-compose build --pull
+echo "==> Pulling the latest LinuxServer Heimdall image..."
+compose pull
 echo "==> Recreating containers with new image (brief downtime per service)..."
 compose up -d --remove-orphans
 echo "==> Status:"

@@ -19,11 +19,11 @@ chmod +x manage.sh
 
 `./manage.sh` opens a **↑/↓ menu** with a `>` cursor (j/k and Enter also work). Open `http://YOUR_IP:8080/` (or the `HTTP_PORT` from `.env`).
 
-Uses the **official** [`php:8.4-apache`](https://hub.docker.com/_/php) image and builds Heimdall from the [upstream release](https://github.com/linuxserver/Heimdall/releases) (no LinuxServer container runtime).
+Uses the [**LinuxServer Heimdall image**](https://hub.docker.com/r/linuxserver/heimdall) (`lscr.io/linuxserver/heimdall:latest`) — pulled, not built locally.
 
 Kubernetes version: [heimdall-k8s](https://github.com/johnycsf/heimdall-k8s)
 
-> **Updating an older clone?** `git pull` alone will not wipe data. Re-running install/compose **can** break a LinuxServer-based install. Read [BREAKING-CHANGES.md](BREAKING-CHANGES.md) first.
+> **Updating an older clone?** `git pull` alone will not wipe data. Re-running install/compose **can** break an install created by older revisions of this repo (the locally-built `heimdall:local` image). Read [BREAKING-CHANGES.md](BREAKING-CHANGES.md) first.
 
 ## Why this repo (not just another compose file)
 
@@ -47,6 +47,8 @@ Edit `.env` (created from `.env.example`):
 | Variable | Default | Purpose |
 |----------|---------|---------|
 | `TZ` | `America/New_York` | Timezone |
+| `PUID` | `1000` | User ID the container runs as |
+| `PGID` | `1000` | Group ID the container runs as |
 | `HTTP_PORT` | `8080` | Host port (Docker users may set `80`) |
 | `ALLOW_INTERNAL_REQUESTS` | `true` | Allow Heimdall to reach LAN app IPs |
 | `APP_URL` | `http://localhost:8080` | Public URL (set this if you use a reverse proxy) |
@@ -83,7 +85,7 @@ Each snapshot includes `SHA256SUMS` plus a `snapshot_sha256` key in `META.txt`. 
 
 Older `backups/update-*` tarball folders (from previous script versions) are no longer used by `./manage.sh update`; use each folder's `RESTORE.txt` if you still need one, or delete them to free space.
 
-Only for installs already on this repo's official-php image — see [BREAKING-CHANGES.md](BREAKING-CHANGES.md).
+Only for installs already on this repo's LinuxServer image — see [BREAKING-CHANGES.md](BREAKING-CHANGES.md).
 
 ## Uninstall
 
